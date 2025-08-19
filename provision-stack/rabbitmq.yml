@@ -1,0 +1,85 @@
+---
+- name: Install & Setup RabbitMQ with user
+  hosts: rmqsrvgrp
+  become: yes
+  gather_facts: no
+  tasks:
+
+    - name: Install Erlang and RabbitMQ from Ubuntu repos
+      ansible.builtin.apt:
+        name:
+          - erlang
+          - rabbitmq-server
+        state: present
+        update_cache: yes
+
+    - name: Add RabbitMQ repository
+      ansible.builtin.apt_repository:
+        repo: "deb https://packagecloud.io/rabbitmq/rabbitmq-server/ubuntu jammy main"
+        state: present
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Install Erlang
+      ansible.builtin.apt:
+        name: erlang
+        state: present
+      tags: [package]
+
+    - name: Install RabbitMQ server
+      ansible.builtin.apt:
+        name: rabbitmq-server
+        state: present
+      tags: [package]
+
+
+
+    - name: Start & Enable RMQ
+      service:
+        name: rabbitmq-server
+        state: started
+        enabled: yes
+      tags:
+        - svc
+
+    - name: Config setup
+      copy:
+        content: |
+          [{rabbit, [{loopback_users, []}]}].
+        dest: /etc/rabbitmq/rabbitmq.config
+      notify:
+        - Restart RMQ
+      tags:
+        - conf
+
+
+    - rabbitmq_user:
+        user: test
+        password: test
+        configure_priv: .*
+        read_priv: .*
+        write_priv: .*
+        tags: administrator
+        state: present
+      notify:
+        - Restart RMQ
+      tags:
+        - conf
+
+
+    - name: Enables the rabbitmq_management plugin
+      rabbitmq_plugin:
+        names: rabbitmq_management
+        state: enabled
+      notify:
+        - Restart RMQ
+      tags:
+        - package
+
+  handlers:
+    - name: Restart RMQ
+      service:
+        name: rabbitmq-server
+        state: restarted

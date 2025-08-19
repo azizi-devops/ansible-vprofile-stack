@@ -1,0 +1,131 @@
+2020-10-07 13:21:07,108 p=974 u=ubuntu n=ansible | PLAY [Generate artifact, copy artifact & sql file to files directory] ************************************************
+2020-10-07 13:21:07,141 p=974 u=ubuntu n=ansible | TASK [Gathering Facts] ***********************************************************************************************
+2020-10-07 13:21:08,329 p=974 u=ubuntu n=ansible | ok: [localhost]
+2020-10-07 13:21:08,342 p=974 u=ubuntu n=ansible | TASK [Install  jdk, maven, git] **************************************************************************************
+2020-10-07 13:21:17,393 p=974 u=ubuntu n=ansible | ok: [localhost] => (item=git)
+2020-10-07 13:21:56,224 p=974 u=ubuntu n=ansible | changed: [localhost] => (item=openjdk-8-jdk)
+2020-10-07 13:22:04,732 p=974 u=ubuntu n=ansible | changed: [localhost] => (item=maven)
+2020-10-07 13:22:04,745 p=974 u=ubuntu n=ansible | TASK [Clone source code from github] *********************************************************************************
+2020-10-07 13:22:07,419 p=974 u=ubuntu n=ansible | changed: [localhost]
+2020-10-07 13:22:07,427 p=974 u=ubuntu n=ansible | TASK [mvn install command to build artifact] *************************************************************************
+2020-10-07 13:22:51,336 p=974 u=ubuntu n=ansible | changed: [localhost]
+2020-10-07 13:22:51,354 p=974 u=ubuntu n=ansible | TASK [Copy artifacts to files directory] *****************************************************************************
+2020-10-07 13:22:52,449 p=974 u=ubuntu n=ansible | changed: [localhost] => (item=/home/ubuntu/ansible-aws-vpc/provision-stack/Vprofile-repo/target/vprofile-v2.war)
+2020-10-07 13:22:52,459 p=974 u=ubuntu n=ansible | TASK [Copy SQL file to files directory] ******************************************************************************
+2020-10-07 13:22:52,857 p=974 u=ubuntu n=ansible | changed: [localhost]
+2020-10-07 13:22:52,871 p=974 u=ubuntu n=ansible | PLAY RECAP ***********************************************************************************************************
+2020-10-07 13:22:52,871 p=974 u=ubuntu n=ansible | localhost                  : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-07 13:24:41,850 p=6793 u=ubuntu n=ansible | PLAY [Set host to ip mapping in /etc/hosts file of all the instances in the stack] ***********************************
+2020-10-07 13:24:41,878 p=6793 u=ubuntu n=ansible | TASK [Gathering Facts] ***********************************************************************************************
+2020-10-07 13:24:43,505 p=6793 u=ubuntu n=ansible | ok: [cntl]
+2020-10-07 13:24:43,607 p=6793 u=ubuntu n=ansible | ok: [web01]
+2020-10-07 13:24:44,596 p=6793 u=ubuntu n=ansible | ok: [app01]
+2020-10-07 13:24:44,843 p=6793 u=ubuntu n=ansible | ok: [rmq01]
+2020-10-07 13:24:45,562 p=6793 u=ubuntu n=ansible | ok: [mc01]
+2020-10-07 13:24:46,320 p=6793 u=ubuntu n=ansible | ok: [db01]
+2020-10-07 13:24:46,336 p=6793 u=ubuntu n=ansible | TASK [Import VPC setup Variable] *************************************************************************************
+2020-10-07 13:24:46,382 p=6793 u=ubuntu n=ansible | ok: [cntl]
+2020-10-07 13:24:46,404 p=6793 u=ubuntu n=ansible | ok: [web01]
+2020-10-07 13:24:46,426 p=6793 u=ubuntu n=ansible | ok: [app01]
+2020-10-07 13:24:46,448 p=6793 u=ubuntu n=ansible | ok: [rmq01]
+2020-10-07 13:24:46,448 p=6793 u=ubuntu n=ansible | ok: [mc01]
+2020-10-07 13:24:46,455 p=6793 u=ubuntu n=ansible | ok: [db01]
+2020-10-07 13:24:46,463 p=6793 u=ubuntu n=ansible | TASK [Update hosts file for all the hosts] ***************************************************************************
+2020-10-07 13:24:47,298 p=6793 u=ubuntu n=ansible | changed: [app01]
+2020-10-07 13:24:47,299 p=6793 u=ubuntu n=ansible | changed: [mc01]
+2020-10-07 13:24:47,299 p=6793 u=ubuntu n=ansible | changed: [web01]
+2020-10-07 13:24:47,300 p=6793 u=ubuntu n=ansible | changed: [rmq01]
+2020-10-07 13:24:47,327 p=6793 u=ubuntu n=ansible | changed: [cntl]
+2020-10-07 13:24:47,607 p=6793 u=ubuntu n=ansible | changed: [db01]
+2020-10-07 13:24:47,622 p=6793 u=ubuntu n=ansible | PLAY RECAP ***********************************************************************************************************
+2020-10-07 13:24:47,622 p=6793 u=ubuntu n=ansible | app01                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-07 13:24:47,622 p=6793 u=ubuntu n=ansible | cntl                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-07 13:24:47,622 p=6793 u=ubuntu n=ansible | db01                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-07 13:24:47,622 p=6793 u=ubuntu n=ansible | mc01                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-07 13:24:47,623 p=6793 u=ubuntu n=ansible | rmq01                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-07 13:24:47,623 p=6793 u=ubuntu n=ansible | web01                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:49:59,464 p=946 u=ubuntu n=ansible | PLAY [Generate artifact, copy artifact & sql file to files directory] ******************************************
+2020-10-08 05:49:59,587 p=946 u=ubuntu n=ansible | TASK [Gathering Facts] *****************************************************************************************
+2020-10-08 05:50:01,327 p=946 u=ubuntu n=ansible | ok: [localhost]
+2020-10-08 05:50:01,341 p=946 u=ubuntu n=ansible | TASK [Install  jdk, maven, git] ********************************************************************************
+2020-10-08 05:50:28,598 p=946 u=ubuntu n=ansible | ok: [localhost] => (item=git)
+2020-10-08 05:51:27,654 p=946 u=ubuntu n=ansible | changed: [localhost] => (item=openjdk-8-jdk)
+2020-10-08 05:51:37,538 p=946 u=ubuntu n=ansible | changed: [localhost] => (item=maven)
+2020-10-08 05:51:37,554 p=946 u=ubuntu n=ansible | TASK [Clone source code from github] ***************************************************************************
+2020-10-08 05:51:43,370 p=946 u=ubuntu n=ansible | changed: [localhost]
+2020-10-08 05:51:43,380 p=946 u=ubuntu n=ansible | TASK [mvn install command to build artifact] *******************************************************************
+2020-10-08 05:52:28,091 p=946 u=ubuntu n=ansible | changed: [localhost]
+2020-10-08 05:52:28,111 p=946 u=ubuntu n=ansible | TASK [Copy artifacts to files directory] ***********************************************************************
+2020-10-08 05:52:29,263 p=946 u=ubuntu n=ansible | changed: [localhost] => (item=/home/ubuntu/ansible-aws-vpc/provision-stack/Vprofile-repo/target/vprofile-v2.war)
+2020-10-08 05:52:29,273 p=946 u=ubuntu n=ansible | TASK [Copy SQL file to files directory] ************************************************************************
+2020-10-08 05:52:29,682 p=946 u=ubuntu n=ansible | changed: [localhost]
+2020-10-08 05:52:29,697 p=946 u=ubuntu n=ansible | PLAY RECAP *****************************************************************************************************
+2020-10-08 05:52:29,697 p=946 u=ubuntu n=ansible | localhost                  : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:57:03,842 p=6806 u=ubuntu n=ansible | PLAY [Set host to ip mapping in /etc/hosts file of all the instances in the stack] ***********************************
+2020-10-08 05:57:03,877 p=6806 u=ubuntu n=ansible | TASK [Gathering Facts] ***********************************************************************************************
+2020-10-08 05:57:05,717 p=6806 u=ubuntu n=ansible | ok: [cntl]
+2020-10-08 05:57:06,708 p=6806 u=ubuntu n=ansible | ok: [mc01]
+2020-10-08 05:57:06,882 p=6806 u=ubuntu n=ansible | ok: [app01]
+2020-10-08 05:57:07,054 p=6806 u=ubuntu n=ansible | ok: [web01]
+2020-10-08 05:57:07,072 p=6806 u=ubuntu n=ansible | ok: [rmq01]
+2020-10-08 05:57:08,010 p=6806 u=ubuntu n=ansible | ok: [db01]
+2020-10-08 05:57:08,027 p=6806 u=ubuntu n=ansible | TASK [Import VPC setup Variable] *************************************************************************************
+2020-10-08 05:57:08,083 p=6806 u=ubuntu n=ansible | ok: [cntl]
+2020-10-08 05:57:08,107 p=6806 u=ubuntu n=ansible | ok: [web01]
+2020-10-08 05:57:08,129 p=6806 u=ubuntu n=ansible | ok: [app01]
+2020-10-08 05:57:08,158 p=6806 u=ubuntu n=ansible | ok: [rmq01]
+2020-10-08 05:57:08,158 p=6806 u=ubuntu n=ansible | ok: [mc01]
+2020-10-08 05:57:08,167 p=6806 u=ubuntu n=ansible | ok: [db01]
+2020-10-08 05:57:08,175 p=6806 u=ubuntu n=ansible | TASK [Update hosts file for all the hosts] ***************************************************************************
+2020-10-08 05:57:09,080 p=6806 u=ubuntu n=ansible | changed: [mc01]
+2020-10-08 05:57:09,087 p=6806 u=ubuntu n=ansible | changed: [app01]
+2020-10-08 05:57:09,087 p=6806 u=ubuntu n=ansible | changed: [web01]
+2020-10-08 05:57:09,088 p=6806 u=ubuntu n=ansible | changed: [rmq01]
+2020-10-08 05:57:09,132 p=6806 u=ubuntu n=ansible | changed: [cntl]
+2020-10-08 05:57:09,394 p=6806 u=ubuntu n=ansible | changed: [db01]
+2020-10-08 05:57:09,410 p=6806 u=ubuntu n=ansible | PLAY RECAP ***********************************************************************************************************
+2020-10-08 05:57:09,410 p=6806 u=ubuntu n=ansible | app01                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:57:09,410 p=6806 u=ubuntu n=ansible | cntl                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:57:09,410 p=6806 u=ubuntu n=ansible | db01                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:57:09,411 p=6806 u=ubuntu n=ansible | mc01                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:57:09,411 p=6806 u=ubuntu n=ansible | rmq01                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2020-10-08 05:57:09,411 p=6806 u=ubuntu n=ansible | web01                      : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:48:16,804 p=10072 u=ubuntu n=ansible INFO| PLAY [Generate artifact, copy artifact & sql file to files directory] ********************************************************************************************************************************************
+2025-08-17 12:48:16,813 p=10072 u=ubuntu n=ansible INFO| TASK [Gathering Facts] *******************************************************************************************************************************************************************************************
+2025-08-17 12:48:19,077 p=10072 u=ubuntu n=ansible INFO| ok: [localhost]
+2025-08-17 12:48:19,081 p=10072 u=ubuntu n=ansible INFO| TASK [Install  jdk, maven, git] **********************************************************************************************************************************************************************************
+2025-08-17 12:48:27,258 p=10072 u=ubuntu n=ansible INFO| ok: [localhost] => (item=git)
+2025-08-17 12:49:02,465 p=10072 u=ubuntu n=ansible INFO| changed: [localhost] => (item=openjdk-8-jdk)
+2025-08-17 12:49:12,984 p=10072 u=ubuntu n=ansible INFO| changed: [localhost] => (item=maven)
+2025-08-17 12:49:12,996 p=10072 u=ubuntu n=ansible INFO| TASK [Clone source code from github] *****************************************************************************************************************************************************************************
+2025-08-17 12:49:19,938 p=10072 u=ubuntu n=ansible INFO| changed: [localhost]
+2025-08-17 12:49:19,947 p=10072 u=ubuntu n=ansible INFO| TASK [mvn install command to build artifact] *********************************************************************************************************************************************************************
+2025-08-17 12:50:00,719 p=10072 u=ubuntu n=ansible INFO| changed: [localhost]
+2025-08-17 12:50:00,738 p=10072 u=ubuntu n=ansible INFO| TASK [Copy artifacts to files directory] *************************************************************************************************************************************************************************
+2025-08-17 12:50:01,977 p=10072 u=ubuntu n=ansible INFO| changed: [localhost] => (item=/home/ubuntu/ansible-vprofile-project/provision-stack/Vprofile-repo/target/vprofile-v2.war)
+2025-08-17 12:50:01,988 p=10072 u=ubuntu n=ansible INFO| TASK [Copy SQL file to files directory] **************************************************************************************************************************************************************************
+2025-08-17 12:50:02,464 p=10072 u=ubuntu n=ansible INFO| changed: [localhost]
+2025-08-17 12:50:02,467 p=10072 u=ubuntu n=ansible INFO| PLAY RECAP *******************************************************************************************************************************************************************************************************
+2025-08-17 12:50:02,467 p=10072 u=ubuntu n=ansible INFO| localhost                  : ok=6    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:50:11,693 p=13369 u=ubuntu n=ansible INFO| PLAY [Set host to ip mapping in /etc/hosts file of all the instances in the stack] *******************************************************************************************************************************
+2025-08-17 12:50:11,712 p=13369 u=ubuntu n=ansible INFO| TASK [Gathering Facts] *******************************************************************************************************************************************************************************************
+2025-08-17 12:50:13,220 p=13369 u=ubuntu n=ansible WARNING| [WARNING]: Platform linux on host cntl is using the discovered Python interpreter at /home/ubuntu/ansible-env/bin/python3.12, but future installation of another Python interpreter could change the meaning of
+that path. See https://docs.ansible.com/ansible-core/2.18/reference_appendices/interpreter_discovery.html for more information.
+
+2025-08-17 12:50:13,220 p=13369 u=ubuntu n=ansible INFO| ok: [cntl]
+2025-08-17 12:50:57,840 p=13369 u=ubuntu n=ansible INFO| fatal: [app01]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 172.20.4.122 port 22: Connection timed out", "unreachable": true}
+2025-08-17 12:50:57,868 p=13369 u=ubuntu n=ansible INFO| fatal: [mc01]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 172.20.4.97 port 22: Connection timed out", "unreachable": true}
+2025-08-17 12:50:57,868 p=13369 u=ubuntu n=ansible INFO| fatal: [web01]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 172.20.4.88 port 22: Connection timed out", "unreachable": true}
+2025-08-17 12:50:57,868 p=13369 u=ubuntu n=ansible INFO| fatal: [rmq01]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 172.20.4.36 port 22: Connection timed out", "unreachable": true}
+2025-08-17 12:50:59,246 p=13369 u=ubuntu n=ansible INFO| fatal: [db01]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 172.20.4.108 port 22: Connection timed out", "unreachable": true}
+2025-08-17 12:50:59,257 p=13369 u=ubuntu n=ansible INFO| TASK [Import VPC setup Variable] *********************************************************************************************************************************************************************************
+2025-08-17 12:50:59,271 p=13369 u=ubuntu n=ansible INFO| ok: [cntl]
+2025-08-17 12:50:59,292 p=13369 u=ubuntu n=ansible INFO| TASK [Update hosts file for all the hosts] ***********************************************************************************************************************************************************************
+2025-08-17 12:50:59,627 p=13369 u=ubuntu n=ansible INFO| changed: [cntl]
+2025-08-17 12:50:59,629 p=13369 u=ubuntu n=ansible INFO| PLAY RECAP *******************************************************************************************************************************************************************************************************
+2025-08-17 12:50:59,629 p=13369 u=ubuntu n=ansible INFO| app01                      : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:50:59,630 p=13369 u=ubuntu n=ansible INFO| cntl                       : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:50:59,630 p=13369 u=ubuntu n=ansible INFO| db01                       : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:50:59,630 p=13369 u=ubuntu n=ansible INFO| mc01                       : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:50:59,630 p=13369 u=ubuntu n=ansible INFO| rmq01                      : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+2025-08-17 12:50:59,630 p=13369 u=ubuntu n=ansible INFO| web01                      : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
